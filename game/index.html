@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOOSE BOLTS — a physics sandbox workshop</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="toolbar">
+    <h1>🔩 LOOSE BOLTS</h1>
+    <p class="tagline">a physics sandbox workshop</p>
+
+    <h2>Parts</h2>
+    <div class="grid">
+      <button data-tool="box" class="tool active">▦ Box</button>
+      <button data-tool="plank" class="tool">▭ Plank</button>
+      <button data-tool="ball" class="tool">● Ball</button>
+      <button data-tool="wheel" class="tool">◎ Wheel</button>
+      <button data-tool="wedge" class="tool">◣ Wedge</button>
+      <button data-tool="grab" class="tool">✋ Grab</button>
+    </div>
+
+    <h2>Material</h2>
+    <div class="grid materials">
+      <button data-material="wood" class="mat active"><span class="sw" style="background:#b5803f"></span>Wood</button>
+      <button data-material="steel" class="mat"><span class="sw" style="background:#8fa3b8"></span>Steel</button>
+      <button data-material="rubber" class="mat"><span class="sw" style="background:#d84f3d"></span>Rubber</button>
+      <button data-material="ice" class="mat"><span class="sw" style="background:#bfe6f2"></span>Ice</button>
+    </div>
+    <label class="slider">Part size
+      <input id="size" type="range" min="0.6" max="1.9" step="0.1" value="1">
+    </label>
+
+    <h2>Connect</h2>
+    <div class="grid">
+      <button data-tool="spring" class="tool">∿ Spring</button>
+      <button data-tool="rope" class="tool">⌒ Rope</button>
+      <button data-tool="axle" class="tool">⊙ Axle</button>
+    </div>
+    <label class="check"><input id="motor" type="checkbox"> Motor on new axles (cars!)</label>
+
+    <h2>Tools</h2>
+    <div class="grid">
+      <button data-tool="delete" class="tool">⌫ Delete</button>
+      <button data-tool="bomb" class="tool">💣 Bomb</button>
+    </div>
+    <label class="slider">Gravity
+      <input id="gravity" type="range" min="0" max="3200" step="50" value="1600">
+    </label>
+    <div class="grid">
+      <button id="pause-btn">⏸ Pause</button>
+      <button id="step-btn">⏭ Step</button>
+      <button id="clear-btn">🧹 Clear</button>
+    </div>
+
+    <h2>Build a scene</h2>
+    <div class="grid scenes">
+      <button data-scene="tower">🗼 Tower</button>
+      <button data-scene="bridge">🌉 Bridge</button>
+      <button data-scene="car">🚗 Car &amp; Ramp</button>
+      <button data-scene="domino">🎲 Domino Run</button>
+      <button data-scene="castle">🏰 Castle &amp; Ball</button>
+    </div>
+    <button id="challenge-btn" class="challenge">★ Golden Crate Challenge</button>
+
+    <p class="hint">Drag a Box/Plank to size it. R or mouse wheel rotates the ghost part. Space pauses. Click two parts to connect them.</p>
+  </aside>
+
+  <main id="stage-wrap">
+    <canvas id="stage"></canvas>
+    <div id="hud">
+      <span id="hud-bodies" class="chip">Parts: 0</span>
+      <span id="hud-crates" class="chip">Golden crates: —</span>
+      <span id="hud-flag" class="chip">Flag: —</span>
+    </div>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
